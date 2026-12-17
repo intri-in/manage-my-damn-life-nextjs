@@ -68,3 +68,7 @@ export async function userRegistrationAllowed()
         return false
     }
 }
+
+export async function getVersionNumber(){
+    return process.env.NEXT_PUBLIC_APP_VERSION
+}

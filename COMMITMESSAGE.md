@@ -1,1 +1,2 @@
-V0.10.4 release
+- Login page now redirects the user to NextAuth API call if NextAuth is enabled. 
+- Version is now rendered from package.json instead of from constants file.

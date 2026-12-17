@@ -1,6 +1,6 @@
 {
   "name": "manage-my-damn-life-nextjs",
-  "version": "0.10.4",
+  "version": "0.10.5-dev-1797502734",
   "private": true,
   "scripts": {
     "dev": "next dev",

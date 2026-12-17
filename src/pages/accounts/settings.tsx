@@ -11,9 +11,10 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "next-i18next";
 import { EmptyPageBeforeLogin } from "@/components/common/EmptyPageBeforeLogin";
 import SettingsPage from "@/components/page/SettingsPage/SettingsPageFunctional";
+import { getVersionNumber } from "src/helpers/api/settings";
 
 
-export default function Settings({registrationDisabledFromEnv}:{registrationDisabledFromEnv:boolean}){
+export default function Settings({registrationDisabledFromEnv, versionNumber}:{registrationDisabledFromEnv:boolean, versionNumber: string}){
   const { data: session, status } = useSession() 
   const [isloggedIn, setIsloggedIn] = useState(false)
   const router = useRouter()
@@ -57,7 +58,7 @@ export default function Settings({registrationDisabledFromEnv}:{registrationDisa
             </Head>
             <AppBarGeneric />
 
-            <SettingsPage registrationDisabledFromEnv={registrationDisabledFromEnv} i18next={t}  />
+            <SettingsPage versionNumber={versionNumber} registrationDisabledFromEnv={registrationDisabledFromEnv} i18next={t}  />
         </>
     )
 }
@@ -67,6 +68,7 @@ export async function getServerSideProps({ locale }) {
         props: {
             registrationDisabledFromEnv: (process.env.DISABLE_USER_REGISTRATION=="true") ? true: false, // or fetch from DB, etc.
             ...(await serverSideTranslations(locale, ["common"], null, AVAILABLE_LANGUAGES)),
+            versionNumber: await getVersionNumber()
         },
     };
 }

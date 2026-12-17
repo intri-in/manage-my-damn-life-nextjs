@@ -22,16 +22,15 @@ import { RequestOptions } from 'https';
 import { installCheck_Cookie } from '@/helpers/install';
 import { userRegistrationAllowed } from '@/helpers/api/settings';
 import { isInstalled_CheckWithSequelize, isInstalled_CheckWithSequelizeForFrontEnd, testDBConnection } from '@/helpers/api/install';
+import { nextAuthEnabled } from 'src/helpers/thirdparty/nextAuth';
 
-const Login = ({showRegistrationLink, installed}) => {
+const Login = ({showRegistrationLink, installed, nextAuthEnabled}) => {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
 
     const {t} = useTranslation()
     // const [showRegistrationLink, setShowRegistrationLink] = useState(false);
     const router = useRouter();
-
-   
 
     useEffect(() => {
 
@@ -174,7 +173,22 @@ const Login = ({showRegistrationLink, installed}) => {
 
 export default Login;
 
-export async function getServerSideProps({ locale }) {
+export async function getServerSideProps({ locale,  query }) {
+    const isNextAuthEnabled = await nextAuthEnabled()
+    
+    if(isNextAuthEnabled){
+        let callbackUrl = "/"
+        if(query && "redirect" in query){
+            callbackUrl = query.redirect
+        }
+        return {
+        redirect: {
+            destination: `/api/auth/signin?callbackUrl=${encodeURI(callbackUrl)}`,
+            permanent: false, // false = 307 Temporary Redirect; true = 308 Permanent Redirect
+        },
+        };
+    }
+
     return {
         props: {
         installed : await isInstalled_CheckWithSequelizeForFrontEnd(), 
