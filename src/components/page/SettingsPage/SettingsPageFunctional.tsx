@@ -23,7 +23,6 @@ import moment from "moment";
 import { toast } from "react-toastify";
 import ManageUsers from "@/components/admin/ManageUsers";
 import DefaultCalendarViewSelect from "@/components/accounts/DefaultCalendarViewSelect";
-import { VERSION_NUMBER } from "@/config/constants";
 import { setDefaultCalendarID } from "@/helpers/frontend/cookies";
 import { getMessageFromAPIResponse } from "@/helpers/frontend/response";
 import { getCalDAVSummaryFromDexie } from "@/helpers/frontend/dexie/caldav_dexie";
@@ -40,7 +39,8 @@ import { Caldav_Summary } from "@/types/generic";
  
 interface SettingsPageProps {
   i18next: (key: string) => string;
-  registrationDisabledFromEnv: boolean
+  registrationDisabledFromEnv: boolean,
+  versionNumber: string
 }
  
 interface CalendarSummary {
@@ -52,7 +52,7 @@ interface CalendarSummary {
   }[];
 }
  
-const SettingsPage: React.FC<SettingsPageProps> = ({ i18next, registrationDisabledFromEnv }) => {
+const SettingsPage: React.FC<SettingsPageProps> = ({ i18next, registrationDisabledFromEnv, versionNumber }) => {
   const router = useRouter();
  
   const [userInfo, setUserInfo] = useState<React.ReactNode>(
@@ -406,7 +406,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ i18next, registrationDisabl
         {adminTable}
         <p>
           <b>{i18next("VERSION")}: </b>
-          {VERSION_NUMBER}
+          {versionNumber}
         </p>
       </div>
     </Container>
