@@ -1,6 +1,7 @@
 v0.10.5
     - Security Fixes:
         - Fixed privately reported security bug by @Gammaeater
+        - Fixed #385 which was reported by @ucsurf
     
 v0.10.4
     - Fixed #380
