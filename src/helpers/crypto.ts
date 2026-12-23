@@ -6,7 +6,7 @@ export function getRandomString(len){
   return id
 }
 
-export function getRandomNumber(max: number, min?: number){
-  return crypto.randomInt(min ?? 100000, max);
+export function getRandomNumber( min: number, max: number,){
+  return crypto.randomInt(min , max);
   
 }
