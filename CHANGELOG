@@ -1,6 +1,9 @@
+v0.10.5
+    - Security Fixes:
+        - Fixed privately reported security bug by @Gammaeater
+    
 v0.10.4
     - Fixed #380
-    
 v0.10.3 
     -Fixed #376
 v0.10.2
