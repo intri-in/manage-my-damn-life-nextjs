@@ -16,7 +16,7 @@ function getOTPHash(otp){
 }
 export async function generateOTP_passwordReset(userid)
 {
-    const otp= getRandomNumber(1000000, 100000)
+    const otp= getRandomNumber(100000, 1000000)
     // console.log("otp", otp)
     const created = Math.floor(Date.now()/1000)
     const type = TYPE_PASSWORD_RESET
