@@ -1,2 +1,1 @@
-Fixed privately reported security bug 
-- Fixed bug reported by @Gammaeater
+Fixed #385 and npm audit run
