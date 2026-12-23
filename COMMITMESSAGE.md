@@ -1,2 +1,2 @@
-- Login page now redirects the user to NextAuth API call if NextAuth is enabled. 
-- Version is now rendered from package.json instead of from constants file.
+Fixed privately reported security bug 
+- Fixed bug reported by @Gammaeater
