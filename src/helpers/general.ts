@@ -1,5 +1,5 @@
 import moment from "moment"
-import { dueDatetoUnixStamp } from "./frontend/general"
+const crypto = require('crypto');
 export function fullyDecodeUrl(url) {
   let decoded = url;
   while (decoded !== decodeURIComponent(decoded)) {
@@ -339,4 +339,14 @@ export function isValidJSON(str){
         return false;
     }
     return true;
+}
+
+export function getRandomSHA256Hash(){
+   const randomBytes = crypto.randomBytes(32);
+   return crypto.createHash('sha256').update(randomBytes).digest('hex');
+}
+
+export function getRandomSHA512Hash(){
+   const randomBytes = crypto.randomBytes(32);
+   return crypto.createHash('sha512').update(randomBytes).digest('hex');
 }

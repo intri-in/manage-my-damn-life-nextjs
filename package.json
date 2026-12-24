@@ -1,6 +1,6 @@
 {
   "name": "manage-my-damn-life-nextjs",
-  "version": "0.10.4",
+  "version": "0.10.5-dev-1797502734",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -90,5 +90,9 @@
     "node-mocks-http": "1.12.2",
     "sequelize-auto": "0.8.8",
     "typescript": "5.0.4"
+  },
+  "allowScripts": {
+    "core-js@3.51.0": true,
+    "sqlite3@6.0.1": true
   }
 }

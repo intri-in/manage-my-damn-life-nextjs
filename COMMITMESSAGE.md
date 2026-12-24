@@ -1,1 +1,1 @@
-V0.10.4 release
+Fixed #385 and npm audit run
