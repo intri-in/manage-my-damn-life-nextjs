@@ -21,11 +21,10 @@ export default async function handler(req, res) {
     let caldav_accounts_id= validator.escape(req.body.caldav_accounts_id.toString()) 
 
     const userObj = new User(userid)
-    const userHasAccessToCalDavAccount = await userObj.hasAccesstoCaldavAccountID(caldav_accounts_id)
-    if(!userHasAccessToCalDavAccount) return  res.status(401).json({ success: false, data: { message: 'PLEASE_LOGIN'} })
-    // console.log(LOG_TAG, "userObj.hasAccesstoCaldavAccountID(caldav_accounts_id)", userHasAccessToCalDavAccount)
-    //Event exists in database. Update.
-    
+    const hasAccessToEvent = await userObj.hasAccesstoEventUrl(caldav_accounts_id, req.body.url)
+    // console.log("req.body.url", req.body.url, hasAccessToEvent)
+    if(!hasAccessToEvent) return   res.status(401).json({ success: false, data: { message: 'UNAUTHORISED'} })
+
     // const responseFromDB_Update = await updateObjectinDB(req.body.url,req.body.etag, req.body.data, req.body.updated, req.body.type, req.body.calendar_id, req.body.deleted)
     const decodedURL = decodeURIComponent(req.body.url)
     //console.log("req.body.url", decodedURL, req.body.url)
