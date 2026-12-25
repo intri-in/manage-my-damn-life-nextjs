@@ -1,3 +1,8 @@
+v0.11.0
+    - Security Fixes:
+        - Fixed 2 vulnerabilities, privately reported by @arwangpopularr
+        - Security hardening in other API calls
+    - API V1 route removed.
 v0.10.5
     - Security Fixes:
         - Fixed privately reported security bug by @Gammaeater

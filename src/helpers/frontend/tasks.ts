@@ -1,11 +1,6 @@
-import { ISODatetoHuman, getI18nObject } from "./general"
 import moment from 'moment';
 import { majorTaskFilter, preEmptiveUpdateEvent, updateEvent } from "./events";
-import { getAuthenticationHeadersforUser } from "./user";
-import { toast } from "react-toastify";
 import VTodoGenerator from "vtodogenerator";
-import { getAPIURL, varNotEmpty } from "../general";
-import { makeParseICSRequest } from "./ics";
 import { getCalDAVAccountIDFromCalendarID_Dexie } from "./dexie/calendars_dexie";
 import {RRule} from 'rrule'
 import { parseRRuleString } from "./rrule";
