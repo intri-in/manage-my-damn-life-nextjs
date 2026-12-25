@@ -10,6 +10,7 @@ import { users } from "models/users";
 import { ssid_table } from "models/ssid_table";
 import { CaldavAccountClass } from "../v2/classes/CaldavAccountClass";
 import { caldav_accounts } from "models/caldav_accounts";
+import { calendars } from "models/calendars";
 
 const userModel = users.initModel(getSequelizeObj())
 export class User{
@@ -17,7 +18,8 @@ export class User{
     userid: number | string
     static userModel
     static ssidModel
-    static caldav_accountsModel
+    static caldav_accountsModel: typeof caldav_accounts
+    static calendarsModel: typeof calendars
     constructor(userid)
     {
         if(varNotEmpty(userid)==false ||varNotEmpty(userid) && userid=="" )
@@ -28,6 +30,8 @@ export class User{
         User.userModel = users.initModel(getSequelizeObj())
         User.ssidModel = ssid_table.initModel(getSequelizeObj())
         User.caldav_accountsModel = caldav_accounts.initModel(getSequelizeObj())
+        User.calendarsModel = calendars.initModel(getSequelizeObj())
+
     }
 
 
@@ -36,19 +40,6 @@ export class User{
         const res = await User.userModel.findAll()
 
         return res
-        // var con = getConnectionVar()
-        // return new Promise( (resolve, reject) => {
-        //     con.query("SELECT username, email, created, level,users_id FROM users ", [ ], function (err, result, fields) {
-                
-        //         con.end()
-        //         if (err) {
-        //             console.log(err);
-        //             return resolve(null)
-        //         }                
-        //         return resolve(Object.values(JSON.parse(JSON.stringify(result))));
-    
-        //     })
-        // })
   
     }
 
@@ -63,17 +54,6 @@ export class User{
         })
         return res
 
-        // var con = getConnectionVar()
-        // return new Promise( (resolve, reject) => {
-        //     con.query("SELECT * FROM users WHERE username= ?", [ username], function (err, result, fields) {
-        //         con.end()
-        //         if (err) {
-        //             console.log(err);
-        //         }                
-        //         return resolve(Object.values(JSON.parse(JSON.stringify(result))));
-    
-        //     })
-        // })
   
     }
 
@@ -102,19 +82,6 @@ export class User{
               },
         })
         return true
-        // var con = getConnectionVar()
-
-        // return new Promise( (resolve, reject) => {
-        //     con.query('DELETE FROM users WHERE users_id=?', [this.userid], function (error, results, fields) {
-        //     con.end()
-        //     if (error) {
-        //         console.log(error.message)
-        //         return resolve(false)
-        //     }
-    
-        //     return resolve(true)
-        //     });
-        // })
     
     
     }
@@ -129,26 +96,6 @@ export class User{
         })
         return true
 
-        // if(varNotEmpty(userHash))
-        // {
-        //     var con = getConnectionVar()
-
-        //     return new Promise( (resolve, reject) => {
-        //         con.query('DELETE FROM ssid_table WHERE userhash=? ', [userHash], function (error, results, fields) {
-        //             con.end()
-        //             if (error) {
-        //                 console.log(error.message)
-        //                 return resolve(false)
-        //             }
-            
-        //             return resolve(true)
-        //             });
-        
-        //     })
-    
-        // }else{
-        //     return false
-        // }
     
     
     }
@@ -177,19 +124,6 @@ export class User{
         })
         return res
 
-        // var con = getConnectionVar()
-        // return new Promise( (resolve, reject) => {
-        //     con.query("SELECT users_id,username,email,created,level,userhash,mobile FROM users WHERE users_id= ? ", [this.userid], function (err, result, fields) {
-        //         con.end()
-        //         if (err) {
-        //             console.log(err)
-        //             return resolve(null)
-        //         }
-        //         return resolve(Object.values(JSON.parse(JSON.stringify(result)))[0])
-        //     }) 
-
-
-        // })
     }
 
     async isAdmin()
@@ -251,29 +185,31 @@ export class User{
         }
         return false
 
-        // var con = getConnectionVar()
-        // return new Promise( (resolve, reject) => {
-        //     con.query("SELECT * FROM caldav_accounts WHERE caldav_accounts_id= ? AND userid=?", [caldav_accounts_id, this.userid], function (err, result, fields) {
-        //         con.end()
-        //         if (err) {
-        //             console.log(err);
-        //             return resolve(false)
-        //         }                
-        //         var resultFromDB=Object.values(JSON.parse(JSON.stringify(result)))
-    
-        //         if(resultFromDB!=null&&Array.isArray(resultFromDB)&&resultFromDB.length>0)
-        //         {
-        //             return resolve(true);
-        //         }
-        //         else
-        //         {
-        //             return resolve(false);
-        //         }
-                
-    
-        //     })
-        // })
-    
+
+    }
+
+    async hasAccesstoEventUrl(caldav_accounts_id: string| number, eventURL: string): Promise<boolean>{
+
+        if(!caldav_accounts_id || !eventURL) return false
+        const hasAccesstoCaldav = await this.hasAccesstoCaldavAccountID(caldav_accounts_id)
+        if(!hasAccesstoCaldav) return false
+        const cals = await User.calendarsModel.findAll({
+            where:{
+                caldav_accounts_id: caldav_accounts_id.toString(),
+            }
+        }).catch(e =>{
+            console.error("User.hasAccesstoCaldavIdAndCalendarID",e)
+        })
+        // console.log("cals", cals)
+        if(!cals) return false
+        if(!Array.isArray(cals)) return false
+        if(cals.length==0) return false
+        for(const i in cals){
+            const url = cals[i]?.url
+
+            if(url && eventURL.startsWith(url)) return true
+        }
+        return false
 
     }
     async getCalendarID_FromURLandCaldavAccountID(caldav_accounts_id, url){
@@ -491,8 +427,9 @@ export class User{
         return await Settings.getForUser(this.userid, name)
    }
 
-   async modifySetting(name, value, isGlobal)
-   {
+   async modifySetting(name, value, isGlobal){
         return await Settings.modifyForUser(this.userid, name, value, isGlobal)
    }
+
+   
 }

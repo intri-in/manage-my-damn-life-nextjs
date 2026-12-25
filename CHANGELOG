@@ -1,3 +1,7 @@
+v0.10.6
+    - Security Fixes:
+        - Fixed 2 vulnerabilities, privately reported by @arwangpopularr
+        - Security hardening in other API calls
 v0.10.5
     - Security Fixes:
         - Fixed privately reported security bug by @Gammaeater

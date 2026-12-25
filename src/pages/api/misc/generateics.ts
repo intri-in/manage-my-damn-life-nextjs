@@ -18,7 +18,7 @@ export default async function handler(req, res) {
             let obj = new Object()
             for(const i in req.body.obj["obj"])
             {
-                if(i!="start" || i!="end" )
+                if(i!="start" && i!="end" )
                 {
                     obj[i]=req.body.obj["obj"][i]
 
@@ -39,17 +39,17 @@ export default async function handler(req, res) {
                 {
                     //Enter until date as 1year from now. Just a random default value.
                     let timetoRepeat = Date.now()+(86400*365*1)*1000
-                    obj.repeating.until = new Date(moment(timetoRepeat))
+                    obj["repeating"]["until"] = new Date(moment(timetoRepeat).toISOString())
 
                 }else{
-                    obj.repeating.until = new Date(moment(req.body.obj["obj"]["repeating"]["until"]))
+                    obj["repeating"]["until"]  = new Date(moment(req.body.obj["obj"]["repeating"]["until"]).toISOString())
 
                 }
 
             }
-            if(varNotEmpty(obj.stamp))
+            if("stamp" in obj && obj.stamp)
             {
-                obj.stamp = new Date(obj.stamp)
+                obj.stamp = new Date(obj.stamp as any)
             }
             if(shouldLogforAPI()) console.log(obj)
 

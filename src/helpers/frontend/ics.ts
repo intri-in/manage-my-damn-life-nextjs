@@ -298,32 +298,3 @@ export  function getObjectForAPICallV2(eventData)
     
 }
 
-export async function makeParseICSRequest(data,type)
-    {
-        const url_api = getAPIURL() + "misc/parseics_ical"
-
-        const authorisationData = await getAuthenticationHeadersforUser()
-        const requestOptions =
-        {
-            method: 'POST',
-            body: JSON.stringify({ "ics": data, "type":type}),
-            mode: 'cors',
-            headers: new Headers({ 'authorization': authorisationData, 'Content-Type': 'application/json' }),
-        }
-        return new Promise( (resolve, reject) => {
-            
-            
-                fetch(url_api, requestOptions as RequestInit)
-                    .then(response => response.json())
-                    .then((body) => {
-                        return resolve(body)
-                    }).catch(e =>{
-                        console.error("makeParseICSRequest", e)
-                        return resolve({
-                            success:false,
-                            data:{message:e.message, details:e}
-                        })
-                    })
-    
-        })
-    }

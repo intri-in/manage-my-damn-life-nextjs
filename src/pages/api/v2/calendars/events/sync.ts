@@ -44,7 +44,7 @@ export default async function handler(req, res) {
                             calendarObjects[i]["type"]=type
                         }
                     }
-                    res.status(200).json({ version:2, success: true, data: { message: calendarObjects} })
+                    return res.status(200).json({ version:2, success: true, data: { message: calendarObjects} })
 
                 }else{
                     return res.status(401).json({ success: false, data: { message: 'ERROR_GENERIC'} })
