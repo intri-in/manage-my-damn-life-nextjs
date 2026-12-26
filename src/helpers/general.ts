@@ -121,7 +121,6 @@ export function haystackHasNeedle(needle, haystack)
     {
         return false
     }
-        const regex = new RegExp(needle+"*");
 
          var toSearch = haystack.toString().toLowerCase()
 

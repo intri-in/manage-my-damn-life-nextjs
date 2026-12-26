@@ -1,2 +1,1 @@
-Minor bug fixes
-Moved more files to TS
+v0.11.1-release
