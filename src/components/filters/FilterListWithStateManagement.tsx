@@ -35,7 +35,7 @@ export const FilterListWithStateManagement = ({postClick}: {postClick: Function}
             setCalDavAtom({caldav_accounts_id: null, calendars_id: null})
             postClick()
         }
-        let filtersFromServer = await getFiltersFromServer()
+        let filtersFromServer: any = await getFiltersFromServer()
         let finalOutput : JSX.Element[]= []
         const borderColor = isDarkModeEnabled() ? "white": "black"
         if (filtersFromServer != null && filtersFromServer.success != null && filtersFromServer.success == true) {

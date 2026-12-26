@@ -270,7 +270,7 @@ export const AddFilter = ({onClose, onAdd, filterNameInput,filterInput, filterid
     setIsSubmitting(true);
     // console.log("getCurrentSelectedFilter()", getCurrentSelectedFilter())
     try {
-      const response =
+      const response: any =
         mode === "edit" && filterid
           ? await makeFilterEditRequest(
               filterid,

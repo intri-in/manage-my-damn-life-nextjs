@@ -1,10 +1,9 @@
-import moment from "moment"
 import { getAuthenticationHeadersforUser } from "./user"
 import { getAPIURL, varNotEmpty } from "../general"
 import { getErrorResponse } from "../errros"
 import { getMessageFromAPIResponse } from "./response"
 import { END_OF_THE_UNIVERSE_DATE } from "@/config/constants"
-import { checkIfFilterValid } from "./filtersTS"
+import { GenericAPIResponse } from "types/api"
 
 
 export async function saveFiltertoServer(name, filter)
@@ -23,7 +22,7 @@ export async function saveFiltertoServer(name, filter)
             mode: 'cors',
             headers: new Headers({'authorization': authorisationData, 'Content-Type':'application/json'}),
         }
-            fetch(url_api, requestOptions)
+            fetch(url_api, requestOptions as RequestInit)
         .then(response => response.json())
         .then((body) =>{
             return resolve(body)
@@ -55,7 +54,7 @@ export async function makeFilterEditRequest(filterid, name, finalFilter)
             headers: new Headers({'authorization': authorisationData, 'Content-Type':'application/json'}),
         }
         
-            fetch(url_api, requestOptions)
+            fetch(url_api, requestOptions as RequestInit)
         .then(response => response.json())
         .then((body) =>{
             return resolve(body)
@@ -75,14 +74,14 @@ export async function makeFilterEditRequest(filterid, name, finalFilter)
 
 
 export async function getAllFilters(){
-    var filtersFromServer = await getFiltersFromServer()
+    var filtersFromServer: any = await getFiltersFromServer()
     if(varNotEmpty(filtersFromServer) && varNotEmpty(filtersFromServer.success) && filtersFromServer.success==true)
     {
         return getMessageFromAPIResponse(filtersFromServer)
     }
     return []
 }
-export async function getFiltersFromServer()
+export async function getFiltersFromServer(): Promise<GenericAPIResponse>
 {
     const url_api=getAPIURL()+"filters/get"
     const authorisationData=await getAuthenticationHeadersforUser()
@@ -96,7 +95,7 @@ export async function getFiltersFromServer()
     }
 
     return new Promise( (resolve, reject) => {
-            const response =  fetch(url_api, requestOptions)
+            const response =  fetch(url_api, requestOptions as RequestInit)
             .then(response => response.json())
             .then((body) =>{
                 return resolve(body)       
@@ -117,7 +116,7 @@ export async function getFiltersFromServer()
 
 export function getFilterReadytoPost(filter)
 {
-    var newFilter = {}
+    let newFilter
     if(varNotEmpty(filter) && varNotEmpty(filter.logic) && varNotEmpty(filter.filter))
     {
         newFilter = {logic: filter.logic, filter:{}}
