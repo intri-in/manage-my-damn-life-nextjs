@@ -1,1 +1,1 @@
-v0.11.1-release
+Version bump before release - v0.11.1
