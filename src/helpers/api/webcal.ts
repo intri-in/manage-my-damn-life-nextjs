@@ -4,6 +4,7 @@ import { getSequelizeObj } from "./db";
 import ical from '@/../ical/ical'
 import moment from "moment";
 import { getRandomColourCode } from "../general";
+import { addMissingEndToEvent } from "../frontend/rfc";
 const webcal_accountsModel = webcal_accounts.initModel(getSequelizeObj())
 const webcal_eventsModel = webcal_events.initModel(getSequelizeObj())
 
@@ -83,7 +84,7 @@ export async function parseWebCalFromAddress(link){
                 // console.log("data[key]", data[key])
                 if(parsedICS[key].type=="VEVENT")
                 {
-                    toReturn.push(parsedICS[key])
+                    toReturn.push(addMissingEndToEvent(parsedICS[key]))
                 }
             }
             return resolve(toReturn)

@@ -224,7 +224,7 @@ export const CalendarViewWithStateManagement = ({ calendarAR }: { calendarAR?: n
                         if (!data) {
                             continue
                         }
-                        if (!data.summary) {
+                        if (!data.summary || !data.start) {
                             continue
                         }
 
@@ -239,8 +239,6 @@ export const CalendarViewWithStateManagement = ({ calendarAR }: { calendarAR?: n
                             draggable: true,
                             allDay: allDay,
                             color: allEvents[i].info.color,
-                            start: new Date(data.start).toISOString(),
-                            end: new Date(data.end).toISOString(),
 
                         }
                         //finalEvents.push(eventObject)
