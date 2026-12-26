@@ -128,7 +128,7 @@ export async function otpIsValid(userid, reqid, otp){
             otp:otpHash, 
             userid:userid.toString(), 
             reqid:reqid.toString(),
-            type:TYPE_OTP_CHECK, 
+            type:TYPE_PASSWORD_RESET, 
         }
     })
     // console.log("resultfromDB", resultfromDB)
