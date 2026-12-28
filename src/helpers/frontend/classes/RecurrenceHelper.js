@@ -79,7 +79,7 @@ export class RecurrenceHelper extends RRuleHelper{
                         nextDue.setMonth(nextDue.getMonth() + (1*interval))
     
                     } else if (rObj.FREQ === "YEARLY") {
-                        nextDue.setFullYear(nextDue.getYear() + (1*interval))
+                        nextDue.setFullYear(nextDue.getFullYear() + (1*interval))
     
                     }
 
