@@ -1,1 +1,1 @@
-Version bump before launch.
+Useless code removed.
