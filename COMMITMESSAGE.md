@@ -1,1 +1,1 @@
-Fixed private vulnerability reported by @ZonkDBR
+Version bump before launch.
