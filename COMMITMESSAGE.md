@@ -1,1 +1,1 @@
-Version bump before release - v0.11.1
+Fixed private vulnerability reported by @ZonkDBR
