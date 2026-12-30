@@ -1,6 +1,6 @@
 v0.11.1
     - Minor bug fixes
-v0.11.0
+v0.11.0 #Removed
     - Security Fixes:
         - Fixed 2 vulnerabilities, privately reported by @arwangpopularr
         - Security hardening in other API calls

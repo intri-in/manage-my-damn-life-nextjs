@@ -1,1 +1,1 @@
-v0.11.1-release
+Fixed private vulnerability reported by @ZonkDBR
