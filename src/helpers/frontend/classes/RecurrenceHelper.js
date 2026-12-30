@@ -2,6 +2,9 @@ import { varNotEmpty } from "@/helpers/general";
 import { RRuleHelper } from "./RRuleHelper";
 import moment from "moment";
 import * as _ from 'lodash'
+/**
+ * @deprecated Most functions here aren't really used anymore. Don't use this class.
+ */
 export class RecurrenceHelper extends RRuleHelper{
 
     constructor(todo)
