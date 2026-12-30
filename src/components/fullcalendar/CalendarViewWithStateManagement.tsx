@@ -46,7 +46,7 @@ import themePlugin from '@fullcalendar/react/themes/monarch';
 import '@fullcalendar/react/themes/monarch/theme.css'; 
 import '@fullcalendar/react/themes/monarch/palettes/purple.css'; 
 import { isDarkModeEnabled } from "src/helpers/frontend/theme";
-import { parseRRuleString } from "src/helpers/frontend/rrule";
+import { parseCalendarRule, parseRRuleString } from "src/helpers/frontend/rrule";
 import { getStartAndEndDateForTaskForCalendar } from "src/helpers/frontend/tasks";
 import { getEnumKeyByValue } from "src/helpers/frontend/general";
 
@@ -246,22 +246,15 @@ export const CalendarViewWithStateManagement = ({ calendarAR }: { calendarAR?: n
                         //finalEvents.push(eventObject)
 
                         //Check if the event has a recurrence rule.
-                        let rruleOptions = {dtstart: data.start ? new Date(data.start)  : ""}
-
-                       
-                        let rrule: RRule | null = parseRRuleString(data.rrule, rruleOptions)
-                        if (rrule) {
-                            
+                        const recurrence = parseCalendarRule(data.rrule, data.start, allDay)
+                        if (recurrence) {
+                            const rrule = recurrence.rule
                             eventObject={
                                 ...eventObject,
                                 editable:false,
                                 draggable:false,
                             }
 
-                            let dtstart = allDay ? new Date(data.start): moment(data.start)
-                            if(allDay){
-                                // dtstart.setDate(dtstart.getDate() - 1)
-                            }
                             let freq = getEnumKeyByValue(Frequency, rrule.options.freq)
                             // console.log("freq", data.summary, freq?.toLowerCase(), rrule.options.freq)
 
@@ -270,11 +263,10 @@ export const CalendarViewWithStateManagement = ({ calendarAR }: { calendarAR?: n
                                 bymonthday:(rrule.options.bymonthday)? rrule.options.bymonthday: [], 
                                 byweekday: (rrule.options.byweekday)? rrule.options.byweekday: [],
                                 interval: rrule.options.interval,
-                                until: rrule.options.until ? rrule.options.until : undefined,
                                 count: rrule.options.count ?? undefined,
                                 // bymonthday: rrule.options.bymonthday ?? undefined, 
                                 bymonth: rrule.options.bymonth ?? undefined,
-                                dtstart: moment(data.start).toISOString()
+                                ...recurrence.dates
 
                             }
                             

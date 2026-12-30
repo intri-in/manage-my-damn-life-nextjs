@@ -1,3 +1,5 @@
+Unreleased
+    - Calendar view: Keep recurring events in the browser time zone at the same local time across daylight saving changes. Fixes #384.
 v0.11.2
     - Fixed private vulnerability reported by @ZonkDBR
 v0.11.1
