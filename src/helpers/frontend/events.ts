@@ -10,6 +10,7 @@ import { deleteEventByURLFromDexie, getEventbyURLFromDexie, restoreEventtoDexie,
 import { fetchLatestEventsV2 } from "./sync"
 import { toast } from "react-toastify"
 import { parseVALARMTIME } from "./rfc5545"
+import { addMissingEndToEvent } from "./rfc"
 import { applyEventFilter, countConditionsInFilter, getLogicFromFilter } from "./filtersTS"
 import { Calendar_Events } from "./dexie/dexieDB"
 import { TaskFilter } from "types/tasks/filters"
@@ -251,7 +252,7 @@ export function getParsedEvent(dataInput): any
             // console.log("data[key]", data[key])
             if(data[key].type=="VEVENT")
             {
-                return data[key]
+                return addMissingEndToEvent(data[key])
             }
         }
     }
